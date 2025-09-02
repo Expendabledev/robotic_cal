@@ -1,0 +1,226 @@
+ body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            width: 320px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 255, 0.05) 50%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .display-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .display {
+            background: #000;
+            color: #00ff00;
+            font-size: 24px;
+            text-align: right;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            min-height: 40px;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .display.robot-mode {
+            background: #001122;
+            color: #00ffff;
+            border-color: #00ffff;
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(0, 255, 255, 0.3);
+            animation: displayGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes displayGlow {
+            0% { box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 0 10px rgba(0, 255, 255, 0.3); }
+            100% { box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 255, 255, 0.6); }
+        }
+
+        .robot-face {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            color: #00ffff;
+            font-size: 16px;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .robot-face.active {
+            opacity: 1;
+            animation: robotBlink 3s ease-in-out infinite;
+        }
+
+        @keyframes robotBlink {
+            0%, 90%, 100% { opacity: 1; }
+            95% { opacity: 0.3; }
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, #404040, #2a2a2a);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 18px;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            background: linear-gradient(145deg, #505050, #3a3a3a);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 12px rgba(0, 0, 0, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.3),
+                inset 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn.operator {
+            background: linear-gradient(145deg, #ff6b35, #e55100);
+            color: white;
+        }
+
+        .btn.operator:hover {
+            background: linear-gradient(145deg, #ff8a65, #ff6b35);
+        }
+
+        .btn.equals {
+            background: linear-gradient(145deg, #4caf50, #388e3c);
+            grid-column: span 2;
+        }
+
+        .btn.equals:hover {
+            background: linear-gradient(145deg, #66bb6a, #4caf50);
+        }
+
+        .btn.power {
+            background: linear-gradient(145deg, #e91e63, #ad1457);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn.power:hover {
+            background: linear-gradient(145deg, #f06292, #e91e63);
+        }
+
+        .btn.power.robot-active {
+            background: linear-gradient(145deg, #00ffff, #0097a7);
+            animation: powerGlow 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes powerGlow {
+            0% { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 10px rgba(0, 255, 255, 0.5); }
+            100% { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 0 25px rgba(0, 255, 255, 0.8); }
+        }
+
+        .btn.zero {
+            grid-column: span 2;
+        }
+
+        .robot-text {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00ffff;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .robot-text.active {
+            opacity: 1;
+            animation: textFlicker 2s ease-in-out infinite;
+        }
+
+        @keyframes textFlicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .startup-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            color: #00ffff;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            z-index: 1000;
+            animation: startupSequence 3s ease-in-out;
+        }
+
+        @keyframes startupSequence {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .startup-text {
+            text-align: center;
+            animation: typewriter 2s steps(20) forwards;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #00ffff;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
